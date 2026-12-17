@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>有一句话，想让你亲手拼出来</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/stages.css" />
+</head>
+<body>
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <header id="clue-bar" class="clue-bar hidden">
+    <div class="clue-bar-top">
+      <span id="stage-label" class="stage-label">第 1 / 4 关</span>
+      <div class="clue-actions">
+        <button id="btn-audio-toggle" class="icon-btn hidden" title="切换音乐">🔊</button>
+        <button id="btn-reset" class="text-btn" title="重新开始">重玩</button>
+      </div>
+    </div>
+    <div class="clue-slots" aria-label="已收集线索">
+      <div class="clue-slot" data-slot="0"><span class="slot-idx">①</span><span class="slot-val">?</span></div>
+      <div class="clue-slot" data-slot="1"><span class="slot-idx">②</span><span class="slot-val">?</span></div>
+      <div class="clue-slot" data-slot="2"><span class="slot-idx">③</span><span class="slot-val">?</span></div>
+      <div class="clue-slot" data-slot="3"><span class="slot-idx">④</span><span class="slot-val">?</span></div>
+    </div>
+  </header>
+
+  <main id="app" class="app-main"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bgm-audio" preload="auto">
+    <source src="assets/audio/life-is-like-a-boat.mp3" type="audio/mpeg" />
+    <source src="assets/audio/life-is-like-a-boat.m4a" type="audio/mp4" />
+  </audio>
+
+  <script src="js/core.js"></script>
+  <script src="js/stage1.js"></script>
+  <script src="js/stage2.js"></script>
+  <script src="js/stage3.js"></script>
+  <script src="js/stage4.js"></script>
+  <script src="js/finale.js"></script>
+</body>
+</html>

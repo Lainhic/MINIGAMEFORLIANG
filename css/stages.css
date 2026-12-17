@@ -1,0 +1,297 @@
+/* === Stage 1: Maze & Puzzle I === */
+.maze-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.maze-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 1;
+  background: rgba(255,255,255,0.06);
+  padding: 6px;
+  border-radius: 14px;
+  touch-action: none;
+}
+.maze-cell {
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  user-select: none;
+}
+.maze-wall { background: #1e2a45; }
+.maze-floor { background: rgba(255,255,255,0.05); }
+.maze-player { background: var(--accent); color: #161822; font-weight: 800; box-shadow: 0 0 12px rgba(244,194,127,0.7); }
+.maze-shard { background: rgba(244,194,127,0.16); color: var(--accent); animation: popIn 0.8s infinite alternate; }
+.maze-exit { background: rgba(126,224,168,0.18); border: 1px dashed var(--ok); }
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 8px;
+  justify-content: center;
+}
+.dpad-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+.dpad-btn:active { background: var(--accent-dim); border-color: var(--accent); }
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 6px;
+  justify-content: center;
+  margin: 14px 0;
+}
+.p-cell {
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.p-slot { border: 2px dashed rgba(244,194,127,0.55); background: rgba(244,194,127,0.08); cursor: pointer; }
+.p-slot.filled { border-style: solid; background: var(--accent); color: #161822; animation: popIn 0.3s ease; }
+.p-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.p-piece {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(244,194,127,0.16);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.p-piece.selected { background: var(--accent); color: #161822; transform: scale(1.06); }
+.p-piece.used { opacity: 0.28; pointer-events: none; }
+
+/* === Stage 2: Captcha Rules === */
+.rule-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.rule-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: rgba(255,125,138,0.1);
+  border: 1px solid rgba(255,125,138,0.35);
+  color: #ffc5cc;
+  transition: all 0.25s ease;
+}
+.rule-item.pass {
+  background: var(--ok-dim);
+  border-color: rgba(126,224,168,0.45);
+  color: var(--ok);
+}
+
+/* === Stage 3: Minesweeper === */
+.ms-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ms-mode { display: flex; gap: 6px; }
+.ms-mode button {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ms-mode button.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 3px;
+  max-width: 360px;
+  margin: 0 auto 12px;
+}
+.ms-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.11);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+}
+.ms-cell.open { background: rgba(10, 15, 28, 0.72); border-color: rgba(255,255,255,0.08); }
+.ms-cell.flag { background: rgba(244,194,127,0.18); border-color: var(--accent); }
+.ms-cell.mine { background: rgba(255,125,138,0.3); border-color: var(--err); }
+.ms-cell.win-dim { background: rgba(10, 15, 28, 0.45); border-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.18); }
+.ms-cell.win-mine {
+  background: var(--accent);
+  border-color: #fff3dc;
+  color: #161822;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 0 12px rgba(244, 194, 127, 0.75);
+  animation: popIn 0.4s ease;
+}
+
+/* === Stage 4: Lyrics & 3 Mini-challenges === */
+.lyrics-box {
+  background: rgba(8, 12, 22, 0.65);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+.lyric-line { display: flex; gap: 8px; }
+.lyric-num { color: var(--accent); opacity: 0.75; min-width: 18px; font-family: monospace; }
+.lyric-text { color: #dbe4f3; }
+
+.clue-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.num-chip {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(244,194,127,0.45);
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.diff-tile {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #0a0f1c;
+  padding: 0;
+  cursor: pointer;
+}
+.diff-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.diff-tile.wrong { border-color: var(--err); animation: shake 0.32s ease; }
+.diff-tile.correct { border-color: var(--ok); }
+
+.flash-stage {
+  height: 140px;
+  border-radius: 14px;
+  background: rgba(5, 8, 16, 0.85);
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin: 12px 0;
+}
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* === Finale & Handwriting Danmaku === */
+.final-clues { display: flex; justify-content: center; gap: 10px; margin: 16px 0; flex-wrap: wrap; }
+.final-chip {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.danmaku-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: radial-gradient(circle at 50% 25%, #1c2744 0%, #090d18 80%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+.danmaku-header { text-align: center; z-index: 2; }
+.danmaku-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-shadow: 0 0 24px rgba(244, 194, 127, 0.45);
+}
+
+.danmaku-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.danmaku-marquee {
+  position: absolute;
+  top: 50%;
+  left: 100vw;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  width: max-content;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.danmaku-strip {
+  height: 78px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  filter: invert(1) brightness(1.08) drop-shadow(0 2px 10px rgba(244, 194, 127, 0.35));
+}
+
+@keyframes danmakuRoll {
+  0% { transform: translate(0, -50%); opacity: 0.96; }
+  100% { transform: translate(calc(-100vw - 105%), -50%); opacity: 0.96; }
+}
+
+.danmaku-controls {
+  display: flex;
+  gap: 10px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.note-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(5, 8, 16, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 14px;
+}
+.note-modal img {
+  max-width: 100%;
+  max-height: 72dvh;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
